@@ -21,11 +21,16 @@ export const profile = {
 };
 
 export const projects = [
-  { title: "Multi Idle Manager", year: "Produto", images: ["desktop1.webp", "desktop2.webp", "android1.jpg", "android2.jpg", "android3.jpg", "1.png"].map((f) => `/assets/images/multidle-${f}`.replace("multidle-1.png", "multidle1.png")), url: "https://multidle.com.br",
-    description: "Produto próprio para rodar várias contas de jogos idle de navegador ao mesmo tempo, cada uma com login e dados isolados. Modelo freemium com licença Pro única para PC e celular.",
+  { title: "Multi Idle Manager", year: "Produto próprio", images: ["desktop1.webp", "desktop2.webp", "android1.jpg", "android2.jpg", "android3.jpg", "1.png"].map((f) => `/assets/images/multidle-${f}`.replace("multidle-1.png", "multidle1.png")), url: "https://multidle.com.br",
+    description: "Produto próprio, publicado e com clientes, para rodar várias contas de jogos idle de navegador ao mesmo tempo, cada uma com login e dados isolados. Modelo freemium com uma licença Pro que vale para PC e celular.",
+    badges: [
+      { label: "Disponível na Microsoft Store", url: "https://apps.microsoft.com/detail/9N9CP5P5Z0PQ" },
+      { label: "Disponível na Google Play", url: "https://play.google.com/store/apps/details?id=com.multiidlemanager.app" },
+      { label: "Clientes na Bélgica, México, Reino Unido e Polônia" },
+    ],
     parts: [
-      { name: "Desktop (Windows)", text: "Contas em mosaico de telas, CPU e memória por conta em tempo real, descarte de contas inativas sem perder o login e execução na bandeja.", stack: "Electron · React · TypeScript · Tailwind" },
-      { name: "Android", text: "Até 4 contas na tela, perfis de WebView separados por conta e execução em segundo plano.", stack: "React Native · Expo" },
+      { name: "Desktop (Windows), na Microsoft Store", text: "Contas em mosaico de telas, CPU e memória por conta em tempo real, descarte de contas inativas sem perder o login e execução na bandeja.", stack: "Electron · React · TypeScript · Tailwind" },
+      { name: "Android, na Google Play", text: "Até 4 contas na tela, perfis de WebView separados por conta e execução em segundo plano.", stack: "React Native · Expo" },
       { name: "Site e licenças", text: "Página de vendas em 3 idiomas e API de ativação de licenças com webhook de pagamento, sem guardar dados pessoais em texto puro.", stack: "Cloudflare Pages · Functions · D1" },
     ],
     stack: [], featured: true, wide: true },

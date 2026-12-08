@@ -78,54 +78,32 @@ const SLIDE_MS = 4500;
 function Slider({ project, onOpen }) {
   const n = project.images.length;
   const [i, setI] = useState(0);
-  const [prev, setPrev] = useState(null);
   const [paused, setPaused] = useState(false);
-  const reduced = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const go = (next) => {
-    setPrev(i);
-    setI((next + n) % n);
-  };
+  const go = (k) => setI((k + n) % n);
 
   useEffect(() => {
-    if (paused || reduced) return;
-    const t = setTimeout(() => go(i + 1), SLIDE_MS);
+    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => go(i + 1), 5000);
     return () => clearTimeout(t);
-  }, [i, paused, reduced]);
+  }, [i, paused]);
 
   return (
-    <div
-      className="thumb slider"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <button className="slider-hit" onClick={() => onOpen(i)} aria-label={`Ampliar imagens de ${project.title}`} />
-      {project.images.map((src, k) => (
-        <div
-          key={src}
-          className={`slide${k === i ? " on" : ""}${k === prev ? " off" : ""}`}
-          aria-hidden={k !== i}
-        >
-          <img className="slide-bg" src={src} alt="" loading="lazy" />
-          <img className="slide-fg" src={src} alt="" loading="lazy" />
-        </div>
-      ))}
-      <div className="slider-ui">
-        <span className="dots">
-          {project.images.map((src, k) => (
-            <button
-              key={src}
-              className={k === i ? "dot on" : "dot"}
-              onClick={(e) => { e.stopPropagation(); if (k !== i) go(k); }}
-              aria-label={`Imagem ${k + 1}`}
-            />
-          ))}
-        </span>
-        <span className="count mono">{i + 1}/{n}</span>
+    <div className="thumb slider" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="track" style={{ transform: `translateX(-${i * 100}%)` }}>
+        {project.images.map((src, k) => (
+          <button key={src} className="slide" onClick={() => onOpen(k)} tabIndex={k === i ? 0 : -1}
+            aria-label={`Ampliar imagem ${k + 1} de ${project.title}`}>
+            <img src={src} alt="" loading="lazy" />
+          </button>
+        ))}
       </div>
-      {!reduced && (
-        <span key={i} className={`progress${paused ? " paused" : ""}`} style={{ animationDuration: `${SLIDE_MS}ms` }} />
-      )}
+      <button className="nav prev" onClick={() => go(i - 1)} aria-label="Imagem anterior">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+      <button className="nav next" onClick={() => go(i + 1)} aria-label="Próxima imagem">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M9 6l6 6-6 6" /></svg>
+      </button>
+      <span className="count mono">{i + 1}/{n}</span>
     </div>
   );
 }
@@ -181,6 +159,15 @@ function Projects() {
                 <span className="mono muted small">{p.year}</span>
               </div>
               <p>{p.description}</p>
+              {p.badges && (
+                <ul className="badges">
+                  {p.badges.map((x) => (
+                    <li key={x.label}>
+                      {x.url ? <a href={x.url} target="_blank" rel="noreferrer">{x.label} ↗</a> : x.label}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {p.parts && (
                 <dl className="parts">
                   {p.parts.map((x) => (
